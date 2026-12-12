@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swapnil Akulwar | Full-Stack & AI Systems Architect</title>
+  <meta name="description" content="Interactive Portfolio of Swapnil Akulwar — Enterprise SaaS Architect, Applied AI & RAG Engineer, Quantitative & Industrial ERP Systems Builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- Ambient Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-pulse"></span>
+        <span>SWAPNIL<span class="brand-accent">.AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#projects">Flagship Systems</a>
+        <a href="#architecture">Tech Matrix</a>
+        <a href="#journey">Evolution</a>
+        <a href="#contact">Hire / Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="resume/Swapnil_Akulwar_Resume.pdf" target="_blank" class="btn btn-glow btn-sm">
+          <span>Resume PDF</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION WITH LARGE FEATURED PORTRAIT + LIVE AI AGENT DEMO -->
+    <section id="hero" class="hero">
+      <canvas id="neuralCanvas"></canvas>
+      <div class="hero-gradient-orb orb-1"></div>
+      <div class="hero-gradient-orb orb-2"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Column: Headline, Pitch & Metrics -->
+        <div class="hero-content reveal">
+          <div class="availability-pill">
+            <span class="live-dot"></span>
+            <span>OPEN TO SENIOR FULL-STACK &amp; AI ENGINEERING ROLES</span>
+          </div>
+
+          <h1 class="hero-title">
+            I Build <span class="gradient-text">Autonomous AI</span> &amp; <span class="typing-wrapper"><span id="typewriterText">Enterprise SaaS</span><span class="caret">|</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            Hi, I'm <strong>Swapnil Akulwar</strong>. With <strong>4+ years of experience</strong>, I architect production <strong>LLM/RAG pipelines</strong>, <strong>multi-tenant .NET + React + PostgreSQL platforms</strong>, a <strong>Nifty algorithmic trading engine</strong>, and an <strong>all-in-one Brick Factory ERP</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore My Systems</span>
+              <span class="btn-arrow">→</span>
+            </a>
+            <a href="#contact" class="btn btn-glass">Schedule an Interview</a>
+          </div>
+
+          <!-- Animated Counters -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-num"><span class="counter" data-target="4">0</span>+ Yrs</div>
+              <div class="stat-label">Production Experience</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num"><span class="counter" data-target="360">0</span>°</div>
+              <div class="stat-label">DB to AI Agent Ownership</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num"><span class="counter" data-target="5">0</span>-in-1</div>
+              <div class="stat-label">Industrial ERP Suite</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Large Executive Portrait Showcase + Interactive AI Console -->
+        <div class="hero-showcase reveal delay-1">
+          <!-- Large Featured Portrait Frame -->
+          <div class="hero-portrait-frame spotlight-card">
+            <div class="card-glow"></div>
+            <div class="portrait-backdrop-ring"></div>
+            <img
+              src="images/Profile.jpg"
+              alt="Swapnil Akulwar - Full-Stack and AI Systems Engineer"
+              class="hero-portrait-img"
+              onerror="this.src='images/Profile1.jpeg'"
+            />
+            <div class="portrait-caption-bar">
+              <div>
+                <strong>Swapnil Akulwar</strong>
+                <span>Full-Stack &amp; AI Systems Architect</span>
+              </div>
+              <span class="status-chip">● #OpenToWork</span>
+            </div>
+          </div>
+
+          <!-- Compact Interactive RAG Agent Console -->
+          <div class="ai-console">
+            <div class="console-header">
+              <div class="console-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="console-title">
+                <span class="sparkle">✦</span> Ask Swapnil's RAG Agent <span class="badge-live">LIVE</span>
+              </div>
+            </div>
+
+            <div class="chat-feed" id="chatFeed">
+              <div class="chat-msg bot">
+                <div class="msg-tag">VECTOR RETRIEVAL READY</div>
+                <p>👋 Hiring Manager or Recruiter? Tap a prompt below to inspect Swapnil's AI, SaaS, Nifty Bot, or ERP work.</p>
+              </div>
+            </div>
+
+            <div class="quick-prompts" id="quickPrompts">
+              <button type="button" data-q="why-hire">Why hire Swapnil?</button>
+              <button type="button" data-q="ai-stack">LLM &amp; RAG stack</button>
+              <button type="button" data-q="erp-system">Brick Factory ERP</button>
+              <button type="button" data-q="nifty-bot">Nifty Bot</button>
+            </div>
+
+            <form class="console-input-bar" id="aiChatForm">
+              <input type="text" id="aiUserInput" placeholder="Ask about my experience or projects..." autocomplete="off" />
+              <button type="submit" aria-label="Send">↑</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE TECH MARQUEE -->
+    <div class="tech-marquee">
+      <div class="marquee-track">
+        <span>REACT.JS</span> • <span>.NET CORE</span> • <span>PYTHON</span> • <span>POSTGRESQL</span> • <span>LLM ORCHESTRATION</span> • <span>RAG PIPELINES</span> • <span>AI AGENTS</span> • <span>VECTOR DATABASES</span> • <span>ALGORITHMIC TRADING</span> • <span>INDUSTRIAL ERP</span> • <span>MULTI-TENANT SAAS</span> •
+        <span>REACT.JS</span> • <span>.NET CORE</span> • <span>PYTHON</span> • <span>POSTGRESQL</span> • <span>LLM ORCHESTRATION</span> • <span>RAG PIPELINES</span> • <span>AI AGENTS</span> • <span>VECTOR DATABASES</span> • <span>ALGORITHMIC TRADING</span> • <span>INDUSTRIAL ERP</span> • <span>MULTI-TENANT SAAS</span> •
+      </div>
+    </div>
+
+    <!-- FLAGSHIP PROJECTS (3D TILT + SPOTLIGHT BENTO CARDS) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">01 // PRODUCTION CASE STUDIES</span>
+          <h2>Systems Built From Zero to Production</h2>
+          <p>Click any system card to inspect its live data-flow architecture, engineering decisions, and business impact.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Enterprise SaaS -->
+          <article class="bento-card tilt-card spotlight-card reveal" data-project="saas">
+            <div class="card-glow"></div>
+            <div class="card-top">
+              <span class="pill-tag">ENTERPRISE SAAS + AI</span>
+              <span class="card-num">01</span>
+            </div>
+            <h3>Enterprise Multi-Tenant SaaS Platform</h3>
+            <p class="card-desc">
+              Built from scratch using React.js, .NET, Python, PostgreSQL, and Vector Databases—combining strict multi-tenant data isolation with embedded natural-language AI intelligence.
+            </p>
+            <div class="impact-box">
+              <span class="impact-label">KEY OUTCOME</span>
+              <p>[INSERT METRIC: e.g., Unified multi-tenant analytics &amp; cut reporting turnaround by 65%]</p>
+            </div>
+            <div class="tag-row">
+              <span>React.js</span><span>.NET</span><span>Python</span><span>PostgreSQL</span><span>Vector DB</span>
+            </div>
+            <button class="inspect-btn" data-project="saas">
+              <span>Launch Architecture Blueprint</span>
+              <span class="arrow">↗</span>
+            </button>
+          </article>
+
+          <!-- Card 2: AI Agents & RAG -->
+          <article class="bento-card tilt-card spotlight-card reveal delay-1" data-project="agents">
+            <div class="card-glow"></div>
+            <div class="card-top">
+              <span class="pill-tag">GENERATIVE AI &amp; AGENTS</span>
+              <span class="card-num">02</span>
+            </div>
+            <h3>Autonomous AI Agents &amp; RAG Knowledge Engine</h3>
+            <p class="card-desc">
+              Context-aware conversational AI and multi-step tool-calling agents powered by semantic vector retrieval, deterministic chunking, and strict hallucination guardrails.
+            </p>
+            <div class="impact-box">
+              <span class="impact-label">KEY OUTCOME</span>
+              <p>[INSERT METRIC: e.g., Sub-2s grounded retrieval across X+ enterprise documents]</p>
+            </div>
+            <div class="tag-row">
+              <span>LLMs</span><span>RAG</span><span>AI Agents</span><span>Vector Search</span><span>Python</span>
+            </div>
+            <button class="inspect-btn" data-project="agents">
+              <span>Launch Architecture Blueprint</span>
+              <span class="arrow">↗</span>
+            </button>
+          </article>
+
+          <!-- Card 3: Nifty Index Bot -->
+          <article class="bento-card tilt-card spotlight-card reveal" data-project="nifty">
+            <div class="card-glow"></div>
+            <div class="card-top">
+              <span class="pill-tag">QUANTITATIVE FINTECH</span>
+              <span class="card-num">03</span>
+            </div>
+            <h3>Nifty Index Algorithmic Trading Bot</h3>
+            <p class="card-desc">
+              Real-time market analysis and automated execution system for Indian equity derivatives (Nifty Index), engineered with regime filters and strict automated risk controls.
+            </p>
+            <div class="impact-box">
+              <span class="impact-label">KEY OUTCOME</span>
+              <p>[INSERT METRIC: e.g., Automated rule-based trade execution &amp; filtered sideways chop]</p>
+            </div>
+            <div class="tag-row">
+              <span>Python</span><span>Broker APIs</span><span>Live Streams</span><span>Risk Engine</span><span>Nifty</span>
+            </div>
+            <button class="inspect-btn" data-project="nifty">
+              <span>Launch Architecture Blueprint</span>
+              <span class="arrow">↗</span>
+            </button>
+          </article>
+
+          <!-- Card 4: Brick Factory ERP -->
+          <article class="bento-card tilt-card spotlight-card reveal delay-1" data-project="erp">
+            <div class="card-glow"></div>
+            <div class="card-top">
+              <span class="pill-tag">INDUSTRIAL ERP SUITE</span>
+              <span class="card-num">04</span>
+            </div>
+            <h3>All-in-One Brick Factory ERP &amp; P&amp;L Platform</h3>
+            <p class="card-desc">
+              Complete manufacturing operations software unifying workforce HRMS, automated payroll, kiln raw material inventory, regulatory compliance, and real-time Profit &amp; Loss accounting.
+            </p>
+            <div class="impact-box">
+              <span class="impact-label">KEY OUTCOME</span>
+              <p>[INSERT METRIC: e.g., Replaced 5 manual registers &amp; cut monthly P&amp;L closing time by X%]</p>
+            </div>
+            <div class="tag-row">
+              <span>React.js</span><span>.NET</span><span>PostgreSQL</span><span>HRMS &amp; Payroll</span><span>P&amp;L Engine</span>
+            </div>
+            <button class="inspect-btn" data-project="erp">
+              <span>Launch Architecture Blueprint</span>
+              <span class="arrow">↗</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SKILL MATRIX WITH FILTER TABS -->
+    <section id="architecture" class="section section-dark">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">02 // TECHNICAL CAPABILITIES</span>
+          <h2>Full-Stack &amp; AI Engineering Stack</h2>
+          <p>Filter by architectural layer to inspect how I connect databases, backend logic, AI models, and user interfaces.</p>
+        </div>
+
+        <div class="filter-tabs reveal" id="skillTabs">
+          <button class="tab-btn active" data-filter="all">All Layers</button>
+          <button class="tab-btn" data-filter="ai">AI, LLMs &amp; RAG</button>
+          <button class="tab-btn" data-filter="backend">.NET &amp; Python Backend</button>
+          <button class="tab-btn" data-filter="frontend">React &amp; UX</button>
+          <button class="tab-btn" data-filter="data">PostgreSQL &amp; Vector DBs</button>
+        </div>
+
+        <div class="matrix-grid" id="matrixGrid">
+          <div class="matrix-card spotlight-card reveal" data-category="ai">
+            <div class="card-glow"></div>
+            <div class="matrix-icon">🧠</div>
+            <h3>Generative AI &amp; Autonomous Agents</h3>
+            <p>Custom LLM orchestration, RAG pipelines, semantic chunking, tool-calling agents, and grounded conversational chat interfaces.</p>
+            <div class="skill-pills">
+              <span>RAG Architecture</span><span>AI Agents</span><span>Prompt Guardrails</span><span>Embeddings</span>
+            </div>
+          </div>
+
+          <div class="matrix-card spotlight-card reveal" data-category="backend">
+            <div class="card-glow"></div>
+            <div class="matrix-icon">⚙️</div>
+            <h3>Enterprise .NET &amp; Python APIs</h3>
+            <p>High-throughput REST APIs, multi-tenant SaaS authentication, asynchronous Python workers, and real-time market execution loops.</p>
+            <div class="skill-pills">
+              <span>.NET Core / C#</span><span>Python</span><span>Multi-Tenant RBAC</span><span>WebSockets</span>
+            </div>
+          </div>
+
+          <div class="matrix-card spotlight-card reveal" data-category="frontend">
+            <div class="card-glow"></div>
+            <div class="matrix-icon">⚡</div>
+            <h3>React.js &amp; Next.js Product Interfaces</h3>
+            <p>Interactive executive dashboards, streaming AI chat UIs, complex ERP data grids, and responsive design systems.</p>
+            <div class="skill-pills">
+              <span>React.js / Next.js</span><span>TypeScript</span><span>Redux Toolkit</span><span>Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="matrix-card spotlight-card reveal" data-category="data">
+            <div class="card-glow"></div>
+            <div class="matrix-icon">🗄️</div>
+            <h3>PostgreSQL &amp; Vector Databases</h3>
+            <p>ACID-compliant financial ledgers, normalized ERP schemas, tenant isolation, and low-latency vector similarity indexing.</p>
+            <div class="skill-pills">
+              <span>PostgreSQL</span><span>Vector Databases</span><span>Query Tuning</span><span>Financial Ledgers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING EVOLUTION TIMELINE -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">03 // ENGINEERING EVOLUTION</span>
+          <h2>Why Hiring Me Gives You an Unfair Advantage</h2>
+          <p>4+ years of shipping enterprise products—combining frontend leadership, backend architecture, and applied AI.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content spotlight-card">
+              <span class="timeline-tag">STAGE 01 • ENTERPRISE FRONTEND LEADERSHIP</span>
+              <h3>React.js / Next.js Systems &amp; Team Guidance</h3>
+              <p>Delivered multi-tenant fintech and Travel &amp; Expense platforms across 15+ user personas, built reusable TypeScript component libraries, and guided a team of 6 developers on architecture and code quality.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content spotlight-card">
+              <span class="timeline-tag">STAGE 02 • QUANTITATIVE &amp; INDUSTRIAL ERP SYSTEMS</span>
+              <h3>Nifty Index Algorithmic Bot &amp; Brick Factory ERP</h3>
+              <p>Engineered real-time Nifty index execution bots and digitized an entire brick manufacturing plant (HRMS, payroll, raw materials, compliance, and live Profit &amp; Loss accounting).</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-marker active"></div>
+            <div class="timeline-content spotlight-card">
+              <span class="timeline-tag">STAGE 03 • CURRENT FOCUS</span>
+              <h3>Enterprise Multi-Tenant SaaS &amp; Autonomous AI Agents</h3>
+              <p>Combining React.js, .NET, Python, PostgreSQL, and Vector Databases to ship scalable SaaS products with embedded RAG pipelines and tool-calling AI agents.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / HIRING CTA -->
+    <section id="contact" class="section section-dark">
+      <div class="container contact-wrapper reveal">
+        <div class="contact-left">
+          <span class="eyebrow">04 // LET'S CONNECT</span>
+          <h2>Ready to Ship High-Impact Software With Your Team</h2>
+          <p>
+            Whether you're hiring for a Full-Stack / AI Engineer role or building a custom SaaS or ERP product from scratch, let's talk.
+          </p>
+
+          <div class="direct-links">
+            <a href="mailto:swapnilakulwar97@gmail.com" class="direct-card">
+              <span class="icon">✉</span>
+              <div>
+                <strong>Direct Email</strong>
+                <span>swapnilakulwar97@gmail.com</span>
+              </div>
+            </a>
+            <a href="https://linkedin.com/in/swapnilakulwar" target="_blank" class="direct-card">
+              <span class="icon">in</span>
+              <div>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/swapnilakulwar</span>
+              </div>
+            </a>
+            <a href="https://github.com/swapya97" target="_blank" class="direct-card">
+              <span class="icon">⌘</span>
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/swapya97</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form class="hire-form" id="contactForm">
+          <h3>Send a Quick Note</h3>
+          <!-- Replace with your free key from https://web3forms.com/ -->
+          <input type="hidden" name="access_key" value="a888244a-cf42-4b34-87e8-b75e899d73b3" />
+          <input type="hidden" name="subject" value="New Hiring / Project Inquiry from Swapnil Portfolio" />
+
+          <div class="input-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="e.g., Priya Sharma (Engineering Manager)" />
+          </div>
+          <div class="input-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" required placeholder="name@company.com" />
+          </div>
+          <div class="input-group">
+            <label for="interest">What are we discussing?</label>
+            <select id="interest" name="topic">
+              <option value="Full-Time Full-Stack / AI Engineer Role">Full-Time Full-Stack / AI Engineer Role</option>
+              <option value="Enterprise SaaS or RAG / AI Agent Build">Enterprise SaaS or RAG / AI Agent Build</option>
+              <option value="Custom ERP / Business Automation System">Custom ERP / Business Automation System</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="3" required placeholder="Share role details or project requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message →</button>
+          <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Swapnil Akulwar • Pune, Maharashtra</span>
+      <span>Enterprise SaaS • Applied AI • Quantitative &amp; Industrial ERP Systems</span>
+    </div>
+  </footer>
+
+  <!-- ANIMATED SYSTEM ARCHITECTURE MODAL -->
+  <div class="modal-overlay" id="archModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      <span class="eyebrow" id="mCategory"></span>
+      <h3 id="mTitle"></h3>
+      <p class="modal-sub" id="mSummary"></p>
+
+      <div class="pipeline-box">
+        <div class="pipeline-label">LIVE SYSTEM DATA FLOW</div>
+        <div class="pipeline-nodes" id="mPipeline"></div>
+      </div>
+
+      <div class="modal-cols">
+        <div>
+          <h4>Engineering Highlights</h4>
+          <ul id="mHighlights"></ul>
+        </div>
+        <div>
+          <h4>Stack &amp; Modules</h4>
+          <div class="tag-row" id="mTags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
